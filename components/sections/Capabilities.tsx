@@ -22,19 +22,27 @@ const STACKED = '(max-width:1100px)';
  */
 export default function Capabilities() {
   const [active, setActive] = useState(0);
+  /** stacked only: the open row tapped again folds away, leaving every row shut */
+  const [shut, setShut] = useState(false);
   const cur = infrastructure[active];
 
   const pick = (i: number, e: MouseEvent<HTMLButtonElement>) => {
-    if (i === active) return;
     if (!window.matchMedia(STACKED).matches) {
       setActive(i);
+      return;
+    }
+    if (i === active) {
+      setShut((v) => !v);
       return;
     }
     // closing the open row above this one would pull the page up under the
     // finger, so keep the tapped row where it was on screen
     const row = e.currentTarget;
     const before = row.getBoundingClientRect().top;
-    flushSync(() => setActive(i));
+    flushSync(() => {
+      setActive(i);
+      setShut(false);
+    });
     window.scrollBy({ top: row.getBoundingClientRect().top - before, behavior: 'instant' });
   };
 
@@ -56,7 +64,8 @@ export default function Capabilities() {
               <div key={c.title} style={{ display: 'contents' }}>
                 <button
                   role="tab"
-                  aria-selected={i === active}
+                  aria-selected={i === active && !shut}
+                  aria-expanded={i === active && !shut}
                   onClick={(e) => pick(i, e)}
                   onMouseEnter={() => {
                     if (window.matchMedia('(hover:hover)').matches && !window.matchMedia(STACKED).matches) setActive(i);
@@ -65,7 +74,7 @@ export default function Capabilities() {
                   {c.title}
                   <span className="caplist__chev" aria-hidden="true" />
                 </button>
-                {i === active ? (
+                {i === active && !shut ? (
                   <div className="cappanel cappanel--inline" role="tabpanel" aria-label={c.title}>
                     <div className="cappanel__tex">
                       <Image src={c.img} alt={c.alt} data-on fill sizes="100vw" style={{ objectFit: 'cover' }} />

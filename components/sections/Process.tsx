@@ -104,14 +104,17 @@ export default function Process() {
         });
         // the last disc is the order stop, so the thread simply ends in it, on the wave
       } else {
-        // stacked: snake down past the discs, bowing out between them
+        // stacked: snake down past the discs, bowing out between them. On a
+        // phone the discs share one column, so the bow stays small enough to
+        // keep clear of the text beside them.
+        const bow = window.matchMedia('(max-width: 620px)').matches ? 16 : 64;
         pts.push({ x: left, y: discs[0].y - 70 });
         discs.forEach((d, k) => {
           stops.push(pts.length);
           pts.push(d);
           const next = discs[k + 1];
           if (!next) return;
-          pts.push({ x: (d.x + next.x) / 2 + (k % 2 ? 1 : -1) * 64 * SWING[k], y: d.y + (next.y - d.y) * TURN[k] });
+          pts.push({ x: (d.x + next.x) / 2 + (k % 2 ? 1 : -1) * bow * SWING[k], y: d.y + (next.y - d.y) * TURN[k] });
         });
       }
 

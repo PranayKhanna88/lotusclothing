@@ -872,8 +872,10 @@ table{border-collapse:collapse}
 }
 
 @media (max-width:620px){
-  .jstep{grid-template-columns:76px minmax(0,1fr);column-gap:16px}
-  .jstep[data-side="top"]{padding-left:34px}
+  /* one column on a phone: a zigzag this narrow put the steps' text at two
+     different edges and ran the thread through the numbers */
+  .jstep{grid-template-columns:76px minmax(0,1fr);column-gap:18px}
+  .jstep[data-side="top"]{padding-left:0}
   .jstep__disc,.jstep[data-side] .jstep__disc{width:76px;height:76px}
   .table{grid-template-columns:minmax(0,300px)}
   .f2{grid-template-columns:1fr}
@@ -936,7 +938,7 @@ section[id],main[id]{scroll-margin-top:84px}
     border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
     transform:translateY(-2px) rotate(45deg);transition:transform .25s;
   }
-  .caplist button[aria-selected="true"] .caplist__chev{transform:translateY(2px) rotate(-135deg)}
+  .caplist button[aria-expanded="true"] .caplist__chev{transform:translateY(2px) rotate(-135deg)}
   .cappanel--inline{
     display:flex;min-height:0;aspect-ratio:4 / 3;margin:6px 0 14px;padding:22px;
     animation:capOpen .35s cubic-bezier(.22,1,.36,1);
