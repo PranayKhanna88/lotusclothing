@@ -53,6 +53,9 @@ function path(card: HTMLElement, o: Origin, fs: number): Keyframe[] {
 /** the same keyframes run the other way; offsets are mirrored so they still ascend */
 const backwards = (k: Keyframe[]) => k.map((f) => ({ ...f, offset: 1 - (f.offset as number) })).reverse();
 
+/** a row's Lotus line, or the one written for this fabric if it has its own */
+const usLine = (r: { us: string; usFor?: Record<string, string> }, id: string) => r.usFor?.[id] ?? r.us;
+
 const fill = (s: string, c: Construction) => s.replace('{gsm}', c.gsm.replace(' gsm', ' GSM')).replace('{name}', c.name);
 
 /**
@@ -244,7 +247,7 @@ export default function CardFocus({
                 <span className="cmp__label">{r.label}</span>
                 <p>
                   <Tick />
-                  {fill(r.us, c)}
+                  {fill(usLine(r, c.id), c)}
                 </p>
               </div>
             </div>

@@ -25,8 +25,8 @@ export const site = {
   phone: '+91 62395 44175',
   phoneHref: 'tel:+916239544175',
   whatsapp: 'https://wa.me/916239544175',
-  email: 'info@lotusclothingco.com',
-  emailHref: 'mailto:info@lotusclothingco.com',
+  email: 'lotusclothingco21@gmail.com',
+  emailHref: 'mailto:lotusclothingco21@gmail.com',
   replyWindow: 'one business day',
   description:
     'Dyed knitted fabric manufacturer in Ludhiana, Punjab. Cotton, polyester cotton and polyester knits from 140 to 320 GSM for garment makers, exporters and buying houses.',
@@ -161,7 +161,8 @@ export const catalogue: Construction[] = [
  * a pattern and never about a named supplier. The right column is what
  * Lotus does instead, and every line of it must stay true: each one
  * comes from a claim made elsewhere on this page. `{gsm}` is replaced
- * with the opened card's own range.
+ * with the opened card's own range. `usFor` swaps a row's Lotus line for
+ * one fabric, keyed by its id, where that fabric is finished differently.
  */
 export const comparison = {
   title: 'Why buy {name} from us',
@@ -171,7 +172,7 @@ export const comparison = {
     { label: 'Dyeing', them: 'Often sent out to a job-work dyehouse', us: 'Dyed on our own soft-flow machines' },
     { label: 'Shade', them: 'Matched by eye, can drift lot to lot', us: 'Read on a spectrophotometer, held every lot' },
     { label: 'Weight', them: 'Sold in whatever weight is in stock', us: 'Knitted to the GSM you order, {gsm}' },
-    { label: 'Shrinkage', them: 'Can shift after the first wash', us: 'Settled by tubular compaction before dispatch' },
+    { label: 'Shrinkage', them: 'Can shift after the first wash', us: 'Settled by tubular compaction before dispatch', usFor: { 'cotton-lycra': 'Settled by stenter and compaction before dispatch' } },
     { label: 'Inspection', them: 'Checked by sample, not by roll', us: 'Every roll graded, anything out of tolerance held' },
     { label: 'Rate', them: 'A trader’s margin on top of the mill price', us: 'Mill-direct, quoted on your quantity' },
   ],

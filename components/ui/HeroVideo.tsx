@@ -32,7 +32,7 @@ const serverSnapshot = (): Kind => 'still';
  * There are two clips (public/videos): a wide 1920×1012 one for laptops and
  * desktops (Pexels video 6278959 by Kaboompics, free for commercial use;
  * played forward then backward so its 19 s loop has no jump) and a vertical
- * one for phones, so each screen gets
+ * 720×1198 crop from the middle of that same clip for phones, so each screen gets
  * a picture shaped for it and only downloads its own. The first frame is
  * drawn as a still until the video is chosen, and stays the picture for
  * anyone who has asked for reduced motion.
